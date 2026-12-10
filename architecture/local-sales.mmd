@@ -1,0 +1,13 @@
+flowchart LR
+    A[Synthetic lead] --> B[Validate and deduplicate]
+    B --> C[Local CRM]
+    C --> D[Deterministic response]
+    D --> E[Pending approval]
+    E --> F{Valid independent review}
+    F -->|Approved, consent, unchanged, unexpired| G[Simulated delivery]
+    F -->|Denied or invalid| H[Blocked]
+    G --> I[Follow-up proposal]
+    I --> J[HTML and JSON report]
+    B -. Transactional persistence .-> K[(SQLite)]
+    E -.-> K
+    G -.-> K

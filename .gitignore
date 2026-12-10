@@ -1,0 +1,9 @@
+.local/
+.venv/
+__pycache__/
+*.pyc
+dist/
+.env
+*.tfstate*
+.terraform/
+node_modules/
