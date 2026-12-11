@@ -4,13 +4,13 @@ from pathlib import Path
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-allowed = {"automation_platform", "tests", "scripts", "assets", "architecture", "docs", "commercial"}
+allowed = {"automation_platform", "tests", "scripts", "assets", "architecture", "docs", "commercial", "config", "examples"}
 files = sorted(p for p in root.rglob("*") if p.is_file() and
                (p.relative_to(root).parts[0] in allowed or p.parent == root and p.suffix in {".md", ".toml"}) and
                "__pycache__" not in p.parts and p.suffix != ".pyc")
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "ai-sales-automation-kit-0.1.0-preview.zip"
+archive = out / "ai-sales-automation-kit-0.2.0-preview.zip"
 manifest = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root).as_posix()}\n" for p in files)
 with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as package:
     entries = {p.relative_to(root).as_posix(): p.read_bytes() for p in files}

@@ -1,0 +1,7 @@
+{
+  "id": "example-workflow-1",
+  "email": "alex@example.invalid",
+  "name": "Alex Example",
+  "consent": true,
+  "intent": "quote"
+}

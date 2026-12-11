@@ -4,7 +4,7 @@
 
 **Connect. Automate. Convert. Scale.**
 
-Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.1.0 · Objetivo 1.0.0 · [English](README.md)
+Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.2.0 · Objetivo 1.0.0 · [English](README.md)
 
 Base local para evaluar captación de leads, preparación de respuestas, revisión humana y entrega simulada. Esta primera edición conserva el historial y permite repetir escenarios comerciales con resultados inspeccionables.
 
@@ -58,9 +58,13 @@ Windows dispone de `scripts/install.ps1` y Bash de `scripts/install.sh`. El inst
 
 La captura corresponde al reporte propio del proyecto ejecutado localmente.
 
+## Workflows configurables
+
+La versión 0.2.0 incorpora contratos JSON versionados, reglas de calificación, vigencia de aprobaciones y pausa/reanudación persistentes. Ejecuta `python -m automation_platform configure`, valida la configuración y reanuda la misma ejecución después de aprobarla. [Guía de workflows](docs/WORKFLOWS.md) · [Ejemplo](config/sales-workflow.json)
+
 ## Validación
 
-Diez pruebas locales comprueban repetición tras reinicio, concurrencia, expiración, rechazo, cambios de contenido, consentimiento y validación de entradas.
+Dieciocho pruebas locales comprueban repetición tras reinicio, concurrencia, expiración, rechazo, cambios de contenido, consentimiento y validación de entradas.
 
 ```bash
 python -m unittest discover -s tests -v

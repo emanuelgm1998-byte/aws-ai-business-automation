@@ -13,3 +13,9 @@ Terraform, cloud integrations, React, external identity and security scanners ar
 ## Distribution acceptance
 
 Two equivalent ZIP builds produced matching SHA-256 hashes. After extraction into a new temporary directory, every manifest entry matched, all ten tests passed, and the PowerShell installer succeeded twice. The HTML report was opened in Chrome and captured in assets/sales-report.png.
+
+## Version 0.2.0 — 2026-12-11
+
+All 18 tests passed on Windows/Python 3.10. Eight new workflow checks cover persistent approval resumption after restart, run/input binding, denial, altered payloads, configurable qualification, restricted actions, transaction rollback and configuration independence. The ten original 0.1.0 acceptance tests also passed after savepoint integration.
+
+The 0.2.0 source ZIP was extracted into a fresh temporary directory. Every manifest entry matched. All 18 tests passed there. Clean and repeated Windows installation succeeded. The extracted CLI completed configure, validate, run, approval, resume and replay. Equivalent package builds matched SHA-256.

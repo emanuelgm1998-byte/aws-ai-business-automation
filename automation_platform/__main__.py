@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .engine import SalesEngine
+from .workflows import DEFAULT, WorkflowEngine, load
 
 
 def main():
@@ -20,9 +21,40 @@ def main():
     approve.add_argument("--deny", action="store_true")
     deliver = commands.add_parser("deliver")
     deliver.add_argument("proposal")
+    configure = commands.add_parser("configure")
+    configure.add_argument("--output", default="workflow.local.json")
+    validate = commands.add_parser("validate")
+    validate.add_argument("file")
+    run = commands.add_parser("run")
+    run.add_argument("file")
+    run.add_argument("--workflow", default="config/sales-workflow.json")
+    run.add_argument("--run-id", required=True)
     args = parser.parse_args()
+    if args.command == "configure":
+        try:
+            with Path(args.output).open("x", encoding="utf-8") as stream:
+                json.dump(DEFAULT, stream, indent=2)
+        except OSError as error:
+            parser.exit(2, str(error) + "\n")
+        print(args.output)
+        return
+    if args.command == "validate":
+        try:
+            load(args.file)
+        except (ValueError, OSError) as error:
+            parser.exit(2, str(error) + "\n")
+        print("Workflow valid")
+        return
     engine = SalesEngine(args.database)
     try:
+        if args.command == "run":
+            with Path(args.file).open("rb") as stream:
+                raw = stream.read(65537)
+            if len(raw) > 65536:
+                raise ValueError("Input exceeds 64 KiB")
+            result = WorkflowEngine(engine).run(args.run_id, load(args.workflow), json.loads(raw))
+            print(json.dumps(result))
+            return
         if args.command == "demo":
             proposal = engine.receive({"id": "synthetic-demo-v1", "name": "Alex Example", "email": "alex@example.invalid", "consent": True, "intent": "demo"})
             state = next(p["status"] for p in engine.report()["proposals"] if p["id"] == proposal)

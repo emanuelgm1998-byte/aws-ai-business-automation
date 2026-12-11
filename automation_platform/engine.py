@@ -50,7 +50,7 @@ class SalesEngine:
     def _audit(self, action, reference):
         self.db.execute("INSERT INTO audit(action,reference,at) VALUES(?,?,?)", (action, reference, time.time()))
 
-    def receive(self, event, *, requester="local-operator", ttl=3600):
+    def receive(self, event, *, requester="local-operator", ttl=3600, qualified_intents=None):
         if not isinstance(event, dict) or set(event) != {"id", "email", "name", "consent", "intent"}:
             raise ValueError("Expected id, email, name, consent and intent")
         for key in ("id", "email", "name", "intent"):
@@ -58,7 +58,7 @@ class SalesEngine:
                 raise ValueError(f"Invalid {key}")
         if type(event["consent"]) is not bool:
             raise ValueError("Consent must be a boolean")
-        if not isinstance(ttl, int) or not 1 <= ttl <= 86400:
+        if type(ttl) is not int or not 1 <= ttl <= 86400:
             raise ValueError("Approval lifetime must be 1–86400 seconds")
         if not requester or len(requester) > 100:
             raise ValueError("Invalid local requester")
@@ -66,18 +66,19 @@ class SalesEngine:
         if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
             raise ValueError("Invalid email")
         fingerprint = digest(event)
-        self.db.execute("BEGIN IMMEDIATE")
+        nested = self.db.in_transaction
+        self.db.execute("SAVEPOINT business_operation" if nested else "BEGIN IMMEDIATE")
         try:
             existing = self.db.execute("SELECT * FROM events WHERE id=?", (event["id"],)).fetchone()
             if existing:
                 if existing["input_hash"] != fingerprint:
                     raise ValueError("Event identifier already belongs to different content")
                 proposal = self.db.execute("SELECT id FROM proposals WHERE event_id=?", (event["id"],)).fetchone()
-                self.db.execute("COMMIT")
+                self.db.execute("RELEASE business_operation" if nested else "COMMIT")
                 return proposal["id"]
             contact = self.db.execute("SELECT id FROM contacts WHERE email=?", (email,)).fetchone()
             contact_id = contact["id"] if contact else str(uuid.uuid4())
-            status = "qualified" if event["intent"].lower() in {"quote", "purchase", "demo"} else "human_review_required"
+            status = "qualified" if event["intent"].lower() in (qualified_intents if qualified_intents is not None else {"quote", "purchase", "demo"}) else "human_review_required"
             if not event["consent"]:
                 status = "opted_out"
             self.db.execute("INSERT INTO contacts VALUES(?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET name=excluded.name,consent=excluded.consent,status=excluded.status", (contact_id, email, event["name"], int(event["consent"]), status))
@@ -87,16 +88,19 @@ class SalesEngine:
             self.db.execute("INSERT INTO proposals VALUES(?,?,?,?,?,?,?,?,?)", (proposal_id, event["id"], contact_id, json.dumps(payload), digest(payload), time.time() + ttl, requester, None, "pending"))
             self._audit("lead_received", event["id"])
             self._audit("proposal_prepared", proposal_id)
-            self.db.execute("COMMIT")
+            self.db.execute("RELEASE business_operation" if nested else "COMMIT")
             return proposal_id
         except Exception:
-            self.db.execute("ROLLBACK")
+            self.db.execute("ROLLBACK TO business_operation" if nested else "ROLLBACK")
+            if nested:
+                self.db.execute("RELEASE business_operation")
             raise
 
     def decide(self, proposal_id, reviewer, *, approve=True):
         if not reviewer or len(reviewer) > 100:
             raise ValueError("A local reviewer name is required")
-        self.db.execute("BEGIN IMMEDIATE")
+        nested = self.db.in_transaction
+        self.db.execute("SAVEPOINT business_operation" if nested else "BEGIN IMMEDIATE")
         try:
             row = self.db.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
             if row is None:
@@ -112,19 +116,22 @@ class SalesEngine:
             status = "approved" if approve else "denied"
             self.db.execute("UPDATE proposals SET status=?,reviewer=? WHERE id=?", (status, reviewer, proposal_id))
             self._audit(status, proposal_id)
-            self.db.execute("COMMIT")
+            self.db.execute("RELEASE business_operation" if nested else "COMMIT")
         except Exception:
-            self.db.execute("ROLLBACK")
+            self.db.execute("ROLLBACK TO business_operation" if nested else "ROLLBACK")
+            if nested:
+                self.db.execute("RELEASE business_operation")
             raise
 
     def deliver(self, proposal_id):
-        self.db.execute("BEGIN IMMEDIATE")
+        nested = self.db.in_transaction
+        self.db.execute("SAVEPOINT business_operation" if nested else "BEGIN IMMEDIATE")
         try:
             row = self.db.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
             if row is None:
                 raise ValueError("Unknown proposal")
             if row["status"] == "delivered":
-                self.db.execute("COMMIT")
+                self.db.execute("RELEASE business_operation" if nested else "COMMIT")
                 return False
             if row["status"] != "approved" or row["expires"] <= time.time():
                 raise ValueError("Valid approval required")
@@ -138,10 +145,12 @@ class SalesEngine:
             self.db.execute("UPDATE proposals SET status='delivered' WHERE id=?", (proposal_id,))
             self.db.execute("UPDATE contacts SET status='contacted' WHERE id=?", (row["contact_id"],))
             self._audit("simulated_delivery", proposal_id)
-            self.db.execute("COMMIT")
+            self.db.execute("RELEASE business_operation" if nested else "COMMIT")
             return True
         except Exception:
-            self.db.execute("ROLLBACK")
+            self.db.execute("ROLLBACK TO business_operation" if nested else "ROLLBACK")
+            if nested:
+                self.db.execute("RELEASE business_operation")
             raise
 
     def report(self):

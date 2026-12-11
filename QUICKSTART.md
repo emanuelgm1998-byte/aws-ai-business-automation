@@ -24,3 +24,7 @@ python -m automation_platform report
 ```
 
 Use `approve --deny` for rejection. Local reviewer names are test actors. Delivery appends a local simulation record. The global `--database PATH` option selects a separate local workspace.
+
+## Configurable workflows
+
+See [the workflow guide](docs/WORKFLOWS.md) for configure, validate, run and approval resumption.

@@ -4,7 +4,7 @@
 
 **Connect. Automate. Convert. Scale.**
 
-Architecture V2 · Series 07/07 · Engineering preview 0.1.0 · Target 1.0.0
+Architecture V2 · Series 07/07 · Engineering preview 0.2.0 · Target 1.0.0
 
 [Español](README.es.md)
 
@@ -58,9 +58,13 @@ Open `.local/report.html`. Running the same demo again preserves one contact and
 
 The screenshot shows this project's generated local report with synthetic data.
 
+## Configurable workflows
+
+Version 0.2.0 adds versioned JSON workflows, configurable qualification intents, approval lifetimes and durable pause/resume. Run `python -m automation_platform configure`, validate the generated configuration and resume the same run after approval. [Workflow guide](docs/WORKFLOWS.md) · [Configuration example](config/sales-workflow.json)
+
 ## Validation
 
-Ten local acceptance tests cover replay across restart, concurrency, rejected/expired approvals, changed payloads, consent revocation and input validation. [Recorded evidence](VALIDATION.md)
+Eighteen local acceptance tests cover replay across restart, concurrency, rejected/expired approvals, changed payloads, consent revocation and input validation. [Recorded evidence](VALIDATION.md)
 
 ```bash
 python -m unittest discover -s tests -v
