@@ -8,6 +8,18 @@ Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.2.0 · Objetivo 
 
 Base local para evaluar captación de leads, preparación de respuestas, revisión humana y entrega simulada. Esta primera edición conserva el historial y permite repetir escenarios comerciales con resultados inspeccionables.
 
+## Encaje comercial
+
+**Evaluar la gestión de prospectos con consentimiento y aprobación humana.**
+
+**Cliente objetivo:** Equipos de operaciones y consultores que evalúan flujos comerciales.
+
+**Entregable actual:** Preview publicado del Sales Kit con CRM local, revisión persistente y entrega simulada.
+
+**Estado de compra técnica:** Preview v0.2 publicado; plataforma ampliada de cinco kits en desarrollo local.
+
+[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Valor para el negocio
 
 Consultores y equipos comerciales pueden revisar un flujo de ventas, verificar sus aprobaciones y exportar evidencia HTML/JSON. El comprador conserva el código y los datos locales. La evolución hacia integraciones empresariales se organiza mediante el [estado de implementación](IMPLEMENTATION-STATUS.md).

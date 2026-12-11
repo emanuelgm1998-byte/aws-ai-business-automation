@@ -10,6 +10,18 @@ Architecture V2 · Series 07/07 · Engineering preview 0.2.0 · Target 1.0.0
 
 An inspectable local foundation for evaluating lead handling, response preparation, human review and simulated delivery. The first edition provides persistent execution history and repeatable sales scenarios.
 
+## Commercial fit
+
+**Evaluate lead handling with explicit consent and human approval.**
+
+**Best fit:** Business operations teams and consultants assessing lead workflows.
+
+**Current deliverable:** Published Sales Kit preview with local CRM, durable review and simulated delivery.
+
+**Evaluation status:** Published v0.2 preview; expanded five-kit platform is under local development.
+
+[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Business value
 
 For consultants and teams evaluating lead capture and follow-up automation. Review every approval decision and export HTML/JSON evidence from the same local workflow.
