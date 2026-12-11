@@ -10,21 +10,19 @@ Architecture V2 · Series 07/07 · Engineering preview 0.2.0 · Target 1.0.0
 
 An inspectable local foundation for evaluating lead handling, response preparation, human review and simulated delivery. The first edition provides persistent execution history and repeatable sales scenarios.
 
-## Commercial fit
-
-**Evaluate lead handling with explicit consent and human approval.**
-
-**Best fit:** Business operations teams and consultants assessing lead workflows.
-
-**Current deliverable:** Published Sales Kit preview with local CRM, durable review and simulated delivery.
-
-**Evaluation status:** Published v0.2 preview; expanded five-kit platform is under local development.
-
-[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Business value
 
-For consultants and teams evaluating lead capture and follow-up automation. Review every approval decision and export HTML/JSON evidence from the same local workflow.
+For sales operations teams and consultants who need to inspect lead capture, response ownership and decision evidence before integrating a real CRM or delivery channel.
+
+| Decision to evaluate | Evidence available in v0.2.0 |
+| --- | --- |
+| What happens when an event is repeated? | One persistent contact and one simulated delivery per proposal |
+| What authorizes a response? | A proposal bound to content, expiry, consent and a distinct local reviewer |
+| Can work continue after review? | Durable execution with pause, resume and HTML/JSON export |
+
+**Evaluation outcome:** an inspectable local sales workflow and a concrete list of rules and connections needed for the buyer's process. Review actors are simulated and deliveries remain local.
+
+[Commercial brief and evaluation](COMMERCIAL-BRIEF.md) · [Choose another solution](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
 
 ## Architecture
 

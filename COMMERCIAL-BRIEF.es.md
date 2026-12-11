@@ -1,46 +1,38 @@
 # AI Business Automation — ficha comercial
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Selector de soluciones](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
 
-## Decisión que facilita
+## Cuándo conviene empezar aquí
 
-Evaluar la gestión de prospectos con consentimiento y aprobación humana.
+Un equipo comercial o consultor necesita evaluar la entrada de prospectos, revisión de respuestas y evidencia de seguimiento antes de elegir integraciones externas. La versión publicada 0.2.0 ofrece un Sales Kit local: CLI Python, CRM SQLite, plantillas de respuesta, revisión con actores simulados, workflows persistentes y reportes HTML/JSON.
 
-Cliente objetivo: Equipos de operaciones y consultores que evalúan flujos comerciales. El propósito de la evaluación es comprobar encaje técnico antes de acordar implementación, licencia o soporte.
+El nombre expresa la dirección de la plataforma. Esta vista previa no invoca modelos de IA, envía mensajes reales ni conecta un CRM externo. Los otros cuatro kits y la plataforma cloud no forman parte de la entrega funcional publicada.
 
-## Alcance disponible
+## Una evaluación de flujo acotada
 
-Preview publicado del Sales Kit con CRM local, revisión persistente y entrega simulada.
+Utiliza un prospecto sintético y la [guía de workflows](docs/WORKFLOWS.md). Acuerda intenciones de calificación, regla de consentimiento, responsable de revisión y vigencia de aprobación antes de ejecutar el escenario.
 
-**Madurez:** Preview v0.2 publicado; plataforma ampliada de cinco kits en desarrollo local. El README y los informes de validación identifican las pruebas ejecutadas y sus límites. La disponibilidad pública del código no modifica su licencia.
-
-## Ejemplo de evaluación
-
-El comprador aporta: fuentes de prospectos, reglas de consentimiento, revisores y contratos de crm/canales. Se selecciona un escenario acotado y se ejecuta la validación local documentada. Los resultados se convierten en una lista de decisiones, dependencias y trabajo pendiente para ese entorno.
-
-## Modalidades para acordar
-
-| Modalidad | Resultado que debe especificarse en la propuesta |
+| Actividad de revisión | Evidencia disponible localmente |
 | --- | --- |
-| Revisión de arquitectura | Alcance, restricciones, decisiones técnicas y backlog priorizado |
-| Piloto acotado | Un escenario, datos autorizados y evidencia de aceptación |
-| Implementación e integración | Adaptación al entorno, pruebas y plan de recuperación |
-| Transferencia operativa | Runbooks, responsables, formación y condiciones de soporte |
+| Capturar un prospecto y preparar una respuesta | Contacto, evento y propuesta ligada a su contenido |
+| Ejecutar hasta la intervención del revisor | Estado de espera persistente e identificador de propuesta |
+| Aprobar con otro actor local y reanudar | Una entrega simulada y un registro de seguimiento |
+| Repetir la misma ejecución | Sin duplicar la entrega; workflow y entrada originales vinculados |
+| Probar rechazo, vencimiento o contenido alterado | Bloqueo de entrega cubierto por pruebas de aceptación |
+| Exportar el resultado | Registros HTML/JSON para revisar la evaluación |
 
-Estas modalidades sirven para definir una propuesta; no constituyen paquetes contratados, precios publicados ni promesas de disponibilidad.
+Los nombres de revisión son actores de prueba, no identidades organizacionales autenticadas. La separación de funciones en producción requiere identidad y autorización implementadas.
 
-## Criterios de aceptación propuestos
+## Aceptación y siguiente alcance
 
-Repeticiones sin duplicar entregas; consentimiento y aprobaciones verificados; transportes externos con aceptación independiente.
+La evidencia registrada comprende dieciocho pruebas locales de aceptación; revisa la [validación](VALIDATION.md). Un piloto local debe producir un proceso comercial acordado, entradas de ejemplo, registros de decisiones y una lista de brechas de integración.
 
-Cada contrato debe concretar alcance, entorno, responsables, evidencia requerida y tratamiento de defectos. Los resultados locales no sustituyen las pruebas en la infraestructura del comprador.
+Para un canal o CRM real, acuerda consentimiento, propiedad de credenciales, contratos del proveedor, identidad, conciliación de entregas y recuperación de fallos. Estas integraciones requieren implementación y aceptación separadas; la simulación no demuestra entrega por el proveedor ni conversión de clientes.
 
-## Responsabilidades y costos
+## Alcance comercial
 
-El comprador controla sus cuentas, datos, credenciales y autorizaciones. La propuesta debe identificar los recursos creados, los existentes, el propietario del estado y los costos de servicios externos. No se garantizan ahorros, cumplimiento normativo, disponibilidad ni SLA con este repositorio.
+Define una fuente de prospectos, un escenario de respuesta y su evidencia antes de ampliar el servicio. Licencia, implementación, cargos de proveedores y soporte se acuerdan por separado; consulta el [estado de licencia](LICENSE.md). Esta vista previa no garantiza aumento de ventas, ahorro laboral ni SLA.
 
-Licencia, servicios profesionales, hosting y soporte se acuerdan por separado. Revisar las condiciones del repositorio antes del uso o la redistribución comercial.
+## Definir un piloto
 
-## Próximo paso
-
-[Contactar a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el problema de negocio, entorno actual, escenario prioritario y criterios de éxito. No enviar secretos ni información de clientes por canales públicos.
+[Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con la fuente de prospectos, proceso de revisión, CRM/canal deseado y criterios de éxito. Usa ejemplos sintéticos y evita datos de clientes o credenciales en canales públicos.

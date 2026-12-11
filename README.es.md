@@ -8,21 +8,19 @@ Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.2.0 · Objetivo 
 
 Base local para evaluar captación de leads, preparación de respuestas, revisión humana y entrega simulada. Esta primera edición conserva el historial y permite repetir escenarios comerciales con resultados inspeccionables.
 
-## Encaje comercial
-
-**Evaluar la gestión de prospectos con consentimiento y aprobación humana.**
-
-**Cliente objetivo:** Equipos de operaciones y consultores que evalúan flujos comerciales.
-
-**Entregable actual:** Preview publicado del Sales Kit con CRM local, revisión persistente y entrega simulada.
-
-**Estado de compra técnica:** Preview v0.2 publicado; plataforma ampliada de cinco kits en desarrollo local.
-
-[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Valor para el negocio
 
-Consultores y equipos comerciales pueden revisar un flujo de ventas, verificar sus aprobaciones y exportar evidencia HTML/JSON. El comprador conserva el código y los datos locales. La evolución hacia integraciones empresariales se organiza mediante el [estado de implementación](IMPLEMENTATION-STATUS.md).
+Para equipos comerciales y consultores que necesitan comprobar cómo se captura un prospecto, quién revisa la respuesta y qué evidencia queda antes de integrar un CRM o canal real.
+
+| Decisión a evaluar | Evidencia disponible en v0.2.0 |
+| --- | --- |
+| ¿Qué ocurre al repetir un evento? | Un contacto persistente y una entrega simulada por propuesta |
+| ¿Qué autoriza una respuesta? | Propuesta ligada a contenido, vencimiento, consentimiento y revisor local distinto |
+| ¿Se puede continuar después de revisar? | Ejecución persistente con pausa, reanudación y exportación HTML/JSON |
+
+**Resultado de una evaluación:** un flujo comercial local inspeccionable y una lista concreta de reglas y conexiones necesarias para el proceso del comprador. Los actores de revisión son simulados y los envíos no salen del entorno local.
+
+[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
 
 ## Arquitectura
 

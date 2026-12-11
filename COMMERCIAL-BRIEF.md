@@ -1,46 +1,38 @@
 # AI Business Automation — commercial brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Solution selector](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
 
-## Business decision
+## When this is the right starting point
 
-Evaluate lead handling with explicit consent and human approval.
+A sales operations team or consultant needs to evaluate lead intake, response review and follow-up evidence before choosing external integrations. Published version 0.2.0 provides a local Sales Kit: Python CLI, SQLite CRM, fixed response templates, human review with simulated actors, durable workflow execution and HTML/JSON reports.
 
-Best fit: Business operations teams and consultants assessing lead workflows. Evaluation establishes technical fit before an implementation, license or support agreement.
+The name describes the platform direction. This preview does not call an AI model, send real messages or connect an external CRM. The other four kits and cloud platform are not part of the published functional delivery.
 
-## Available scope
+## A focused workflow evaluation
 
-Published Sales Kit preview with local CRM, durable review and simulated delivery.
+Use a synthetic lead and the published [workflow guide](docs/WORKFLOWS.md). Agree the qualifying intents, consent rule, approval owner and approval lifetime before running the scenario.
 
-**Maturity:** Published v0.2 preview; expanded five-kit platform is under local development. The README and validation reports identify executed checks and their limitations. Public source availability does not change the repository license.
-
-## Evaluation scenario
-
-The buyer supplies: lead sources, consent rules, approval owners and target crm/channel contracts. Select one bounded scenario and run the documented local validation. Use the evidence to identify decisions, dependencies and remaining integration work for that environment.
-
-## Engagement options to scope
-
-| Option | Outcome to define in a proposal |
+| Review activity | Evidence available locally |
 | --- | --- |
-| Architecture review | Constraints, technical decisions and a prioritized implementation backlog |
-| Bounded pilot | One scenario, authorized inputs and acceptance evidence |
-| Implementation and integration | Environment-specific adaptation, tests and a recovery plan |
-| Operational handover | Runbooks, ownership, training and support terms |
+| Capture a lead and prepare a response | Persisted contact, event and payload-bound proposal |
+| Run until a reviewer acts | A durable waiting state and proposal identifier |
+| Approve with a distinct local actor and resume | One simulated delivery and a follow-up record |
+| Repeat the same execution | No duplicate delivery; original workflow and input remain bound |
+| Try rejected, expired or altered content | Blocked delivery covered by the acceptance tests |
+| Export the result | HTML/JSON records for the evaluation discussion |
 
-These are proposal structures, not contracted packages, published prices or availability commitments.
+Review names are test actors, not authenticated organizational identities. Production separation of duties requires an identity and authorization implementation.
 
-## Proposed acceptance criteria
+## Acceptance and next implementation scope
 
-Replay does not duplicate delivery; consent and approval checks hold; any external transport passes separate acceptance.
+The recorded evidence comprises eighteen local acceptance tests; see [validation](VALIDATION.md). A local pilot should produce an agreed sales process, sample inputs, decision records and a list of integration gaps.
 
-An agreement must specify scope, environment, accountable owners, evidence and defect handling. Local results do not replace acceptance in the buyer's infrastructure.
+For a real channel or CRM, agree consent handling, credential ownership, provider contracts, identity, delivery reconciliation and failure recovery. Those integrations need separate implementation and acceptance; local simulation does not prove provider delivery or customer conversion.
 
-## Ownership and commercial boundaries
+## Commercial scope
 
-The buyer controls accounts, data, credentials and authorizations. Identify created and existing resources, state ownership and third-party service costs before integration. This repository guarantees no savings, regulatory certification, availability or SLA.
+Define one lead source, one response scenario and the evidence required before widening the engagement. Licensing, implementation, provider charges and support are separate terms; see [license status](LICENSE.md). No sales uplift, labor savings or SLA is guaranteed by this preview.
 
-Licensing, professional services, hosting and support are separate terms. Review the repository license before commercial use or redistribution.
+## Discuss a scoped pilot
 
-## Next step
-
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the business problem, current environment, priority scenario and success criteria. Keep secrets and customer records out of public channels.
+[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the lead source, review process, intended CRM/channel and success criteria. Use synthetic examples and keep customer data and credentials out of public channels.
