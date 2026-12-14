@@ -13,6 +13,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo")
     commands.add_parser("report")
+    commands.add_parser("overview", help="Print aggregate proposal counts without creating detailed reports")
     receive = commands.add_parser("receive")
     receive.add_argument("file")
     approve = commands.add_parser("approve")
@@ -47,6 +48,9 @@ def main():
         return
     engine = SalesEngine(args.database)
     try:
+        if args.command == "overview":
+            print(json.dumps(engine.overview(), indent=2))
+            return
         if args.command == "run":
             with Path(args.file).open("rb") as stream:
                 raw = stream.read(65537)

@@ -5,7 +5,6 @@ from pathlib import Path
 
 from .engine import digest
 
-
 DEFAULT = {
     "version": "1.0", "id": "lead-to-crm",
     "approval_ttl_seconds": 3600,

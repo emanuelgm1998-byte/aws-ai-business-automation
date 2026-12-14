@@ -2,7 +2,7 @@
 
 # AWS AI Business Automation Platform
 
-**Connect. Automate. Convert. Scale.**
+**Revisa aprobaciones y consentimiento antes de conectar un CRM o enviar mensajes.**
 
 Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.2.0 · Objetivo 1.0.0 · [English](README.md)
 
@@ -21,6 +21,16 @@ Para equipos comerciales y consultores que necesitan comprobar cómo se captura 
 **Resultado de una evaluación:** un flujo comercial local inspeccionable y una lista concreta de reglas y conexiones necesarias para el proceso del comprador. Los actores de revisión son simulados y los envíos no salen del entorno local.
 
 [Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+
+### ¿Cuántas propuestas requieren atención?
+
+El resumen local cuenta propuestas pendientes, aprobadas, vencidas, sin consentimiento, rechazadas y con entrega simulada. Omite nombres, correos y mensajes. Una base nueva devuelve ceros. Los informes detallados se generan por separado y contienen datos de contacto.
+
+**Prueba local** · Python 3.10+ · [Código](automation_platform/engine.py) · [Pruebas](tests/test_overview.py)
+
+```sh
+python -m automation_platform overview
+```
 
 ## Arquitectura
 

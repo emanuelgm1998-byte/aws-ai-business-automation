@@ -153,6 +153,21 @@ class SalesEngine:
                 self.db.execute("RELEASE business_operation")
             raise
 
+    def overview(self):
+        """Return aggregate simulation counts without exposing contact or message data."""
+        rows = self.db.execute("""
+            SELECT CASE
+                WHEN p.status IN ('delivered', 'denied') THEN p.status
+                WHEN p.expires <= ? THEN 'expired'
+                WHEN c.consent = 0 THEN 'opted_out'
+                ELSE p.status END AS bucket, COUNT(*) AS amount
+            FROM proposals AS p JOIN contacts AS c ON p.contact_id = c.id
+            GROUP BY bucket
+        """, (time.time(),))
+        counts = dict.fromkeys(("pending", "approved", "expired", "opted_out", "denied", "delivered"), 0)
+        counts.update({row["bucket"]: row["amount"] for row in rows})
+        return {"mode": "local-simulation", "total_proposals": sum(counts.values()), "counts": counts}
+
     def report(self):
         return {table: [dict(row) for row in self.db.execute(f"SELECT * FROM {table}")]
                 for table in ("contacts", "proposals", "deliveries", "followups", "audit")}

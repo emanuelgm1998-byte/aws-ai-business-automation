@@ -2,7 +2,7 @@
 
 # AWS AI Business Automation Platform
 
-**Connect. Automate. Convert. Scale.**
+**Review sales approvals and consent before connecting a CRM or sending messages.**
 
 Architecture V2 · Series 07/07 · Engineering preview 0.2.0 · Target 1.0.0
 
@@ -23,6 +23,16 @@ For sales operations teams and consultants who need to inspect lead capture, res
 **Evaluation outcome:** an inspectable local sales workflow and a concrete list of rules and connections needed for the buyer's process. Review actors are simulated and deliveries remain local.
 
 [Commercial brief and evaluation](COMMERCIAL-BRIEF.md) · [Choose another solution](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+
+### How many proposals still need attention?
+
+The local overview counts pending, approved, expired, opted-out, denied and simulated delivered proposals. It omits names, emails and message bodies. A fresh database returns zero counts. Detailed reports remain separate and contain contact data.
+
+**Run locally** · Python 3.10+ · [Implementation](automation_platform/engine.py) · [Tests](tests/test_overview.py)
+
+```sh
+python -m automation_platform overview
+```
 
 ## Architecture
 
